@@ -1,3 +1,12 @@
+- title: 'On the Diffusion of Test Smells in LLM-Generated Unit Tests'
+  authors: >-
+    <Wendkûuni C Ouédraogo, Yinghua Li, Xueqi Dang, Xunzhu Tang, <b>Anil Koyuncu</b>, Jacques Klein, David Lo, Tegawendé F Bissyandé.
+  revenue: 'ACM Transactions on Software Engineering and Methodology, 2026. '
+  alias: TOSEM
+  doi: 'https://doi.org/10.1145/3838597'
+  link: 'https://doi.org/10.1145/3838597'
+  key: J10
+
 - title: 'Prompt engineering in LLMs for automated unit test generation: A large-scale study'
   authors: >-
     <Wendkûuni C Ouédraogo, Abdoul Kader Kaboré, Yinghua Li, Haoye Tian, <b>Anil Koyuncu</b>, Jacques Klein, David Lo, Tegawendé F Bissyandé.

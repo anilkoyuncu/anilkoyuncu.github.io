@@ -40,12 +40,12 @@ My research interests lie in the general area of software engineering, with part
 	<div class="alert alert-danger text-left">
 Are you a motivated student looking for <u>PhD / master thesis project</u> in 
 software engineering and/or tools for software maintenance ? 
-<a href="/">Contact me!</a>
+<a href="{{ '/' | relative_url }}">Contact me!</a>
 </div>
 	<div class="alert alert-danger text-left">
 Are you a motivated student looking for <u>research experience</u> in 
 software engineering and/or tools for software maintenance ? 
-<a href="/">Contact me!</a>
+<a href="{{ '/' | relative_url }}">Contact me!</a>
 </div>
 	<h5 class="card-title">
 		Keywords:

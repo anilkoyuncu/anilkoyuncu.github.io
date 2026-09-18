@@ -4,7 +4,7 @@ description: >-
   Researching Automated Program Repair, Mining Software Repositories, 
   and Applied Machine Learning for Software Engineering.
                       
-baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
+baseurl             : ""                     # Change to empty quotes if hosting at root domain directly (GitHub Pages)
 repository          : anilkoyuncu/anilkoyuncu.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
 remote_theme        : YoussefRaafatNasry/portfolYOU
 open_new_tab        : false                             # Opens external URLs in new tab (works for posts, projects and navbar only)
@@ -115,3 +115,9 @@ exclude:
   - CONTRIBUTING.md
   - LICENSE
   - "*.log"
+  - Gemfile
+  - Gemfile.lock
+  - .DS_Store
+  - site_build.tar.gz
+  - build_bilkent.sh
+

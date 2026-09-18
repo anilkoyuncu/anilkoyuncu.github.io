@@ -2,15 +2,15 @@
 
 <div class="list-group my-3">
 
-  <a class="text-decoration-none no-underline" href="/publications#journal">
+  <a class="text-decoration-none no-underline" href="{{ '/publications#journal' | relative_url }}">
       <span class="badge badge-pill text-primary border border-primary ml-1">Peer-Reviewed Journal Papers</span>
   </a>
 
-  <a class="text-decoration-none no-underline" href="/publications#conference">
+  <a class="text-decoration-none no-underline" href="{{ '/publications#conference' | relative_url }}">
       <span class="badge badge-pill text-primary border border-primary ml-1">Peer-Reviewed Conference Papers</span>
   </a>
 
-  <a class="text-decoration-none no-underline" href="/publications#other">
+  <a class="text-decoration-none no-underline" href="{{ '/publications#other' | relative_url }}">
       <span class="badge badge-pill text-primary border border-primary ml-1">Other Papers</span>
   </a>
 <h4 id="journal">Peer-Reviewed Journal Papers</h4>
@@ -26,16 +26,16 @@
           <!-- <h6 class="date">{{ item.from }} — {{ item.to }}</h6> -->
           <em>{{ item.revenue }}</em>
 	      {%- if item.doi -%}
-          <a href="{{ item.doi }}" target="_blank">  <img src="/img/icons/doi.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.doi }}" target="_blank">  <img src="{{ '/img/icons/doi.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.link -%}
-          <a href="{{ item.link }}" target="_blank"> <img src="/img/icons/pdf.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.link | relative_url }}" target="_blank"> <img src="{{ '/img/icons/pdf.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.artifact -%}
-          <a href="{{ item.artifact }}" target="_blank"> <img src="/img/icons/github-logo.svg" style="height: 16px; margin: auto;"> </a> 
+          <a href="{{ item.artifact }}" target="_blank"> <img src="{{ '/img/icons/github-logo.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a> 
           {%- endif -%}
           {%- if item.zenodo -%}
-          <a href="{{ item.zenodo }}" target="_blank"> <img src="/img/icons/zenodo-icon-blue.svg" style="height: 16px; margin: auto;"> </a> 
+          <a href="{{ item.zenodo }}" target="_blank"> <img src="{{ '/img/icons/zenodo-icon-blue.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a> 
           {%- endif -%}
             </small></div>
         </li>
@@ -59,19 +59,19 @@
           Acceptance rate: {{ item.rate }}  
 
 	      {%- if item.doi -%}
-          <a href="{{ item.doi }}" target="_blank">  <img src="/img/icons/doi.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.doi }}" target="_blank">  <img src="{{ '/img/icons/doi.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.link -%}
-          <a href="{{ item.link }}" target="_blank"> <img src="/img/icons/pdf.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.link | relative_url }}" target="_blank"> <img src="{{ '/img/icons/pdf.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.artifact -%}
-          <a href="{{ item.artifact }}" target="_blank" > <img src="/img/icons/github-logo.svg" style="height: 16px; margin: auto;"> </a> 
+          <a href="{{ item.artifact }}" target="_blank" > <img src="{{ '/img/icons/github-logo.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a> 
           {%- endif -%}
            {%- if item.zenodo -%}
-          <a href="{{ item.zenodo }}" target="_blank"> <img src="/img/icons/zenodo-icon-blue.svg" style="height: 16px; margin: auto;"> </a> 
+          <a href="{{ item.zenodo }}" target="_blank"> <img src="{{ '/img/icons/zenodo-icon-blue.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a> 
           {%- endif -%}
           {%- if item.award -%}
-          <br> {{ item.award }} <a href=""><img src="/img/icons/award-icon.gif" style="height: 16px; margin: auto;">  </a>
+          <br> {{ item.award }} <a href=""><img src="{{ '/img/icons/award-icon.gif' | relative_url }}" style="height: 16px; margin: auto;">  </a>
           {%- endif -%}
             </small>
         </li>
@@ -95,16 +95,16 @@
           Resources: 
 
 	      {%- if item.doi -%}
-          <a href="{{ item.doi }}" target="_blank">  <img src="/img/icons/doi.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.doi }}" target="_blank">  <img src="{{ '/img/icons/doi.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.link -%}
-          <a href="{{ item.link }}" target="_blank"> <img src="/img/icons/pdf.svg" style="height: 16px; margin: auto;"> </a>,
+          <a href="{{ item.link | relative_url }}" target="_blank"> <img src="{{ '/img/icons/pdf.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a>,
           {%- endif -%}
           {%- if item.artifact -%}
-          <a href="{{ item.artifact }}" target="_blank" > <img src="/img/icons/github-logo.svg" style="height: 16px; margin: auto;"> </a> 
+          <a href="{{ item.artifact }}" target="_blank" > <img src="{{ '/img/icons/github-logo.svg' | relative_url }}" style="height: 16px; margin: auto;"> </a> 
           {%- endif -%}
           {%- if item.award -%}
-          <br> {{ item.award }} <a href=""><img src="/img/icons/award-icon.gif" style="height: 16px; margin: auto;">  </a>
+          <br> {{ item.award }} <a href=""><img src="{{ '/img/icons/award-icon.gif' | relative_url }}" style="height: 16px; margin: auto;">  </a>
           {%- endif -%}
             </small>
         </li>

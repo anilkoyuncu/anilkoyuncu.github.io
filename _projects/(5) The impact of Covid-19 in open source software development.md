@@ -14,7 +14,7 @@ A global health emergency, the coronavirus (covid-19) crisis has turned the tide
 In this project, our objective is to gather and analyze various communication data in software development towards learning contributions and relate them to the characteristics of the software products and processes. 
 
 
-<a href="https://pure.sabanciuniv.edu/sites/pure.sabanciuniv.edu/files/pure-reports/the-impact-of-covid-19-in-open-source-software-development.pdf" target="_blank"> <img src="/img/icons/pdf.svg" style="height: 16px; margin: auto; display: inline;"> Related Report </a>
+<a href="https://pure.sabanciuniv.edu/sites/pure.sabanciuniv.edu/files/pure-reports/the-impact-of-covid-19-in-open-source-software-development.pdf" target="_blank"> <img src="{{ '/img/icons/pdf.svg' | relative_url }}" style="height: 16px; margin: auto; display: inline;"> Related Report </a>
 
 
 
