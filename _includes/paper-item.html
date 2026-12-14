@@ -1,0 +1,62 @@
+{%- comment -%}
+  One publication. Params: item (entry from _data/*.yml), type (journal | conference | other).
+  data-* attributes feed the search/filter/BibTeX script; the visible markup works without it.
+{%- endcomment -%}
+{%- assign item = include.item -%}
+
+{%- comment -%} Year: `year` field (added by scripts/update_dblp.py), else the last 4-digit year in `revenue`. {%- endcomment -%}
+{%- assign year = item.year -%}
+{%- unless year -%}
+  {%- assign words = item.revenue | replace: ',', ' ' | replace: '.', ' ' | replace: '(', ' ' | replace: ')', ' ' | split: ' ' -%}
+  {%- for word in words -%}
+    {%- assign number = word | plus: 0 -%}
+    {%- if word.size == 4 and number >= 1900 and number <= 2099 -%}{%- assign year = word -%}{%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
+
+{%- assign url = nil -%}
+{%- assign href = item.link | default: item.doi -%}
+{%- if href contains '://' -%}
+  {%- assign url = href -%}
+{%- elsif href -%}
+  {%- assign url = href | relative_url -%}
+{%- endif -%}
+
+{%- comment -%} Placeholder rates such as "-." have no digits left after this. {%- endcomment -%}
+{%- assign rate = item.rate | remove: '-' | remove: '.' | strip -%}
+
+<li class="pub-item" id="{{ item.key | downcase }}"
+    data-key="{{ item.key }}" data-type="{{ include.type }}" data-year="{{ year }}"
+    data-venue="{{ item.alias | escape }}" data-title="{{ item.title | strip | escape }}"
+    data-authors="{{ item.authors | strip_html | strip | escape }}"
+    data-revenue="{{ item.revenue | strip | escape }}" data-doi="{{ item.doi | escape }}">
+  [{{ item.key }}]{% if item.alias %} <strong>{{ item.alias }}</strong>{% endif %}
+  {% if url -%}
+  {%- comment -%} no-underline opts out of the theme's inline-block link style, so long titles wrap inline. {%- endcomment %}
+  <a class="pub-title no-underline" href="{{ url }}" target="_blank" rel="noopener">{{ item.title | strip }}</a>
+  {%- else -%}
+  <span class="pub-title">{{ item.title | strip }}</span>
+  {%- endif %}<br>
+  <small>
+    {{ item.authors }}<br>
+    <em>{{ item.revenue }}</em>
+    {%- if rate != "" %}<br>Acceptance rate: {{ item.rate }}{% endif %}
+    <span class="pub-links">
+      {%- if item.doi %}
+      <a href="{{ item.doi }}" target="_blank" rel="noopener"><img src="{{ '/img/icons/doi.svg' | relative_url }}" alt="DOI"></a>
+      {%- endif -%}
+      {%- if item.link %}
+      <a href="{% if item.link contains '://' %}{{ item.link }}{% else %}{{ item.link | relative_url }}{% endif %}" target="_blank" rel="noopener"><img src="{{ '/img/icons/pdf.svg' | relative_url }}" alt="Paper"></a>
+      {%- endif -%}
+      {%- if item.artifact %}
+      <a href="{{ item.artifact }}" target="_blank" rel="noopener"><img src="{{ '/img/icons/github-logo.svg' | relative_url }}" alt="Code"></a>
+      {%- endif -%}
+      {%- if item.zenodo %}
+      <a href="{{ item.zenodo }}" target="_blank" rel="noopener"><img src="{{ '/img/icons/zenodo-icon-blue.svg' | relative_url }}" alt="Zenodo"></a>
+      {%- endif %}
+    </span>
+    {%- if item.award %}
+    <br>{{ item.award }} <img class="pub-award" src="{{ '/img/icons/award-icon.gif' | relative_url }}" alt="Award">
+    {%- endif %}
+  </small>
+</li>
